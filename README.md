@@ -1,5 +1,12 @@
 # Ticket Triage Agent
 
+![Python](https://img.shields.io/badge/python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-3776AB?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-45%20passing-3fb950?style=flat-square)
+![Coverage](https://img.shields.io/badge/coverage-98%25-3fb950?style=flat-square)
+![Offline](https://img.shields.io/badge/no%20API%20key-required-3fb950?style=flat-square)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-3776AB?style=flat-square&logo=pydantic&logoColor=white)
+
 An autonomous support-ticket triage agent built from scratch in Python — **no
 LangChain**. An incoming ticket is classified, enriched with knowledge-base and
 CRM lookups via tool-use, and either **auto-resolved**, **drafted for human
@@ -18,7 +25,19 @@ auto-reply on a billing or legal issue, or a reply leaking a customer's card
 number, is worse than a slow human. The goal is to **safely automate the easy
 80%** while **reliably escalating** anything sensitive, ambiguous, or unsafe.
 
-## Agent loop and tool flow
+## Demo
+
+A real, unedited run of the CLI on a golden-set ticket
+(`triage-agent run data/g01.json`) — the image below is a render of the actual
+terminal output:
+
+![Terminal demo of triage-agent run](docs/demo-run.png)
+
+The agent classified the ticket as `account` at 0.90 confidence, matched three
+knowledge-base articles, drafted a reply, and — since the category is safe and
+confidence is above threshold — chose `auto_resolve` with no policy overrides.
+
+## How it works
 
 ```mermaid
 flowchart TD
@@ -62,7 +81,7 @@ Tools available to the agent (each with a validated JSON schema for `tool_use`):
 - **Immutable data throughout.** Frozen Pydantic models and dataclasses make
   the run trace safe to pass around and eval on.
 
-## Evaluation (real offline numbers)
+## Eval (real offline numbers)
 
 Run over a 15-ticket golden set with ground-truth category + action, using the
 deterministic `StubBackend` (`triage-agent eval`):
@@ -111,8 +130,8 @@ Reason:     High-confidence classification with KB match.
 Steps:      2
 Overrides:  none
 Category:   account | priority=medium | confidence=0.90
-Draft:      Thanks for reaching out. To reset your password, ...
-Sources:    kb-001
+Draft:      Thanks for reaching out. To reset your password, go to the login page and click 'Forgot password'. Enter your email and follow the link we send you. The link expires after 30 minutes.
+Sources:    kb-001, kb-004, kb-003
 ```
 
 ## Tests
