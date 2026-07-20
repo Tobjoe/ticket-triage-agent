@@ -128,7 +128,9 @@ def test_confidence_threshold_is_configurable():
 
 def test_tool_results_recorded_in_trace():
     agent = make_agent()
-    ticket = Ticket(id="t9", subject="sync error", body="desktop sync error bug", customer_id="cust-003")
+    ticket = Ticket(
+        id="t9", subject="sync error", body="desktop sync error bug", customer_id="cust-003"
+    )
     run = agent.run(ticket)
     names = {r.name for r in run.tool_results}
     assert "search_kb" in names and "lookup_customer" in names
