@@ -1,0 +1,38 @@
+[project]
+name = "triage-agent"
+version = "0.1.0"
+description = "Autonomous support-ticket triage agent with tool-use, confidence gating, and guardrails"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.9.2",
+    "anthropic==0.39.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "pytest-cov==5.0.0",
+    "ruff==0.7.1",
+]
+
+[project.scripts]
+triage-agent = "triage_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

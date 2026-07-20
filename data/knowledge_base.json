@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kb-001",
+    "title": "How to reset your password",
+    "tags": ["account", "password", "login"],
+    "content": "To reset your password, go to the login page and click 'Forgot password'. Enter your email and follow the link we send you. The link expires after 30 minutes."
+  },
+  {
+    "id": "kb-002",
+    "title": "Updating your billing information",
+    "tags": ["billing", "payment", "card"],
+    "content": "You can update your billing details under Settings > Billing. Changes take effect on your next invoice. We never store your full card number."
+  },
+  {
+    "id": "kb-003",
+    "title": "Exporting your data",
+    "tags": ["data", "export", "account"],
+    "content": "Navigate to Settings > Data and click 'Export'. We generate a downloadable archive within 24 hours and email you a secure link."
+  },
+  {
+    "id": "kb-004",
+    "title": "Two-factor authentication setup",
+    "tags": ["account", "security", "2fa", "login"],
+    "content": "Enable two-factor authentication under Settings > Security. Scan the QR code with an authenticator app and enter the 6-digit code to confirm."
+  },
+  {
+    "id": "kb-005",
+    "title": "Fixing sync errors on the desktop app",
+    "tags": ["technical", "sync", "desktop", "bug"],
+    "content": "If sync fails, first check your internet connection, then sign out and back in. If the problem persists, clear the local cache from Settings > Advanced > Clear cache."
+  },
+  {
+    "id": "kb-006",
+    "title": "Cancelling your subscription",
+    "tags": ["billing", "subscription", "cancel"],
+    "content": "To cancel, go to Settings > Billing > Cancel subscription. Your plan stays active until the end of the current billing period. Refunds are handled case by case."
+  },
+  {
+    "id": "kb-007",
+    "title": "Supported file formats for upload",
+    "tags": ["technical", "upload", "files"],
+    "content": "We support PDF, PNG, JPG, and CSV uploads up to 25 MB per file. Larger files should be split or compressed before uploading."
+  },
+  {
+    "id": "kb-008",
+    "title": "Inviting team members",
+    "tags": ["account", "team", "collaboration"],
+    "content": "Admins can invite team members under Settings > Team > Invite. Enter their email and choose a role. Invitations expire after 7 days."
+  }
+]
