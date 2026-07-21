@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Triage Agent</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>Ticket Triage Agent</h1>
+      <p class="sub">Hand-rolled agent loop &middot; tool-use &middot; confidence gating &middot; guardrails</p>
+    </div>
+    <div id="metrics" class="metrics"></div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="panel">
+    <h2>Incoming ticket</h2>
+    <form id="form">
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" maxlength="200" required>
+
+      <label for="body">Body</label>
+      <textarea id="body" name="body" rows="7" maxlength="5000" required></textarea>
+
+      <label for="customer_id">Customer ID <span class="hint">optional</span></label>
+      <input id="customer_id" name="customer_id" maxlength="64" placeholder="cust-001">
+
+      <button type="submit" id="submit">Triage ticket</button>
+    </form>
+
+    <h3>Golden-set examples</h3>
+    <div id="examples" class="examples"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Agent decision</h2>
+    <div id="result" class="empty">Submit a ticket to see the decision, policy overrides, and the full tool trace.</div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

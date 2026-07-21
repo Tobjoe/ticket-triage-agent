@@ -2,8 +2,8 @@
 
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-3776AB?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-45%20passing-3fb950?style=flat-square)
-![Coverage](https://img.shields.io/badge/coverage-98%25-3fb950?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-51%20passing-3fb950?style=flat-square)
+![Coverage](https://img.shields.io/badge/coverage-97%25-3fb950?style=flat-square)
 ![Offline](https://img.shields.io/badge/no%20API%20key-required-3fb950?style=flat-square)
 ![Pydantic](https://img.shields.io/badge/Pydantic-v2-3776AB?style=flat-square&logo=pydantic&logoColor=white)
 
@@ -105,8 +105,23 @@ auto-resolved — a **safe** miss by design.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+.venv/bin/pip install -e ".[web,dev]"
 ```
+
+## Web UI
+
+```bash
+.venv/bin/triage-agent serve   # http://127.0.0.1:8000
+```
+
+A single-page UI (FastAPI + vanilla JS, no build step) that runs the same agent
+loop as the CLI and shows the decision, the policy overrides that produced it,
+the drafted reply, and the full tool trace. Golden-set tickets are one click
+away, and the header shows the live eval metrics.
+
+![Web UI showing a billing ticket held back for human review](docs/web-ui.jpg)
+
+Endpoints: `POST /api/triage`, `GET /api/examples`, `GET /api/eval`.
 
 ## Example run
 
@@ -141,7 +156,7 @@ Sources:    kb-001, kb-004, kb-003
 .venv/bin/ruff check src tests
 ```
 
-45 tests, 98% line coverage (agent/tools/guardrails/schemas/eval all >= 97%).
+51 tests, 97% line coverage (agent/tools/guardrails/schemas/eval all >= 97%).
 
 ## Project layout
 
@@ -153,7 +168,8 @@ src/triage_agent/
   guardrails/  input validation, PII detection, prompt-injection, output filter
   agent/       the hand-rolled loop + policy engine
   eval/        golden-set harness (accuracy, escalation P/R, auto-resolve rate)
-  cli.py       triage-agent run / eval
+  web/         FastAPI app + single-page UI (static/)
+  cli.py       triage-agent run / eval / serve
 data/          knowledge_base.json, customers.json, golden_set.json
 ```
 

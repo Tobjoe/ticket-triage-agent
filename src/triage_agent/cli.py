@@ -75,6 +75,22 @@ def _cmd_eval(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(args: argparse.Namespace) -> int:
+    try:
+        import uvicorn
+
+        from triage_agent.web import create_app
+    except ImportError:
+        print(
+            "The web UI needs extra dependencies. Install them with:\n"
+            "    pip install -e '.[web]'",
+            file=sys.stderr,
+        )
+        return 1
+    uvicorn.run(create_app(), host=args.host, port=args.port)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="triage-agent")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -83,6 +99,10 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.set_defaults(func=_cmd_run)
     eval_p = sub.add_parser("eval", help="Run the golden-set evaluation")
     eval_p.set_defaults(func=_cmd_eval)
+    serve_p = sub.add_parser("serve", help="Run the web UI")
+    serve_p.add_argument("--host", default="127.0.0.1")
+    serve_p.add_argument("--port", type=int, default=8000)
+    serve_p.set_defaults(func=_cmd_serve)
     return parser
 
 
